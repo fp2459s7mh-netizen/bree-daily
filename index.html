@@ -109,7 +109,7 @@ async function generateScript(){
     var res=await fetch('/.netlify/functions/bree-script',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({niche:niche,topic:niche})});
     var data=await res.json();
     if(!res.ok) throw new Error(data.error||'API error');
-    if(box) box.textContent=data.text||'No script returned.';
+    if(box) box.t=data.text||data.script||(data.detail?data.error+': '+data.detail:'No script returned.');
   }catch(e){
     if(box) box.textContent='Failed: '+e.message+' — Check your API key in Netlify Env Vars (OPENAI_API_KEY) and try again.';
   }
